@@ -8,7 +8,7 @@ import javax.swing.*;
 import java.lang.classfile.attribute.SourceDebugExtensionAttribute;
 
 @Component
-@Lazy
+//@Lazy
 //@Scope("prototype")
 public class PaymentService {
 //    public PaymentService(){

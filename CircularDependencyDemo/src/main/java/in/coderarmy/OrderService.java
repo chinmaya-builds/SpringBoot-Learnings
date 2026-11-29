@@ -11,7 +11,7 @@ public class OrderService {
 
 //    public OrderService(PaymentService paymentService){
 //        this.paymentService=paymentService;
-//    }
+   // }
     public void placeOrder(){
         paymentService.pay();
         //call here
