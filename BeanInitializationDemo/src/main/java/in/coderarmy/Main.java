@@ -7,12 +7,12 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     static void main() {
-    ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
-    OrderService order = context.getBean(OrderService.class);
+        ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
+        OrderService order = context.getBean(OrderService.class);
 
 //        System.out.println("payment Service not started yet");
 
-    order.placeOrder();
+        order.placeOrder();
 //    PaymentService paymentService = context.getBean(PaymentService.class);
     }
 }
