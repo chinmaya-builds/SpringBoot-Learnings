@@ -12,7 +12,7 @@ public class Main {
 
         OrderService order = context.getBean(OrderService.class);
         order.placeOrder();
-       // A a =  new A();
+        // A a =  new A();
     }
 }
 
