@@ -19,13 +19,13 @@ public class StudentService {
      public Student createStudent(Student studentReq){
            //business logic
          //store to db
-
-         Student studentResp=studentRepository.save(studentReq);
+         studentReq.setDeleted(false);
+           Student studentResp=studentRepository.save(studentReq);
          return studentResp;
      }
 
      public Student getStudent(Long id){
-        Optional<Student> studentResp=studentRepository.findById(id);
+        Optional<Student> studentResp=studentRepository.findByIdAndDeletedIsFalse(id);
 
         if(studentResp.isPresent()){
             return studentResp.get();
@@ -33,13 +33,14 @@ public class StudentService {
         return null;
      }
 
+
      public List<Student> getAllStudent(){
-          List<Student> studentList = studentRepository.findAll();
+          List<Student> studentList = studentRepository.findByDeletedIsFalse();
           return studentList;
      }
 
      public Student updateStudent(Long id,Student studentReq) {
-         Optional<Student> exhistingStudent =studentRepository.findById(id);
+         Optional<Student> exhistingStudent =studentRepository.findByIdAndDeletedIsFalse(id);
          if(exhistingStudent.isEmpty()){
              return null;
          }
@@ -50,7 +51,7 @@ public class StudentService {
          studentToSave.setSubject(studentReq.getSubject());
          studentToSave.setEmail(studentReq.getEmail());
          studentToSave.setAge(studentReq.getAge());
-
+         studentToSave.setDeleted(false);
          return studentRepository.save(studentToSave);
      }
 
@@ -61,6 +62,24 @@ public class StudentService {
         studentRepository.deleteById(id);
 
         return true;
+     }
+
+     public Boolean deleteStudentSoftly(Long id){
+          //get
+          Optional<Student>existingStudent =
+                  studentRepository.findByIdAndDeletedIsFalse(id);
+          if(existingStudent.isEmpty()){
+              return false;
+          }
+          Student studentToSave = existingStudent.get();
+
+          studentToSave.setDeleted(true);
+
+          studentRepository.save(studentToSave);
+
+          return true;
+         //delete=1
+         //save
      }
 }
 //1. End point listen (/app/students POST)
